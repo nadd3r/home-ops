@@ -7,28 +7,27 @@ spec:
   values:
     server:
       ha:
-        raft:
-          config: |
-            ui = true
+        config: |
+          ui = true
 
-            listener "tcp" {
-              tls_disable = 1
-              address = "[::]:8200"
-              cluster_address = "[::]:8201"
-            }
+          listener "tcp" {
+            tls_disable = 1
+            address = "[::]:8200"
+            cluster_address = "[::]:8201"
+          }
 
-            storage "raft" {
-              path = "/openbao/data"
-            }
+          storage "postgresql" {
+            ha_enabled = "true"
+          }
 
-            service_registration "kubernetes" {}
+          service_registration "kubernetes" {}
 
-            seal "transit" {
-              address = "https://openbao.internal.sud0.net"
-              key_name = "openbao-unseal"
-              mount_path = "transit/"
-              tls_skip_verify = "false"
-            }
+          seal "transit" {
+            address = "https://openbao.internal.sud0.net"
+            key_name = "openbao-unseal-testing"
+            mount_path = "transit/"
+            tls_skip_verify = "false"
+          }
       gateway:
         httpRoute:
           hosts:
