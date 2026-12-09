@@ -16,6 +16,8 @@ spec:
     csi:
       enabled: false
     server:
+      dataStorage:
+        enabled: false
       ha:
         enabled: true
         replicas: 3
@@ -27,22 +29,13 @@ spec:
         limits:
           memory: 512Mi
 
-      extraEnvironmentVars:
-        PGHOST: openbao-db-cluster-pooler-rw
-        PGPORT: "5432"
-        PGDATABASE: openbao-db
-        PGSSLMODE: disable
-
       extraSecretEnvironmentVars:
         - envName: VAULT_TOKEN
           secretName: openbao-transit-token
           secretKey: token
-        - envName: PGUSER
+        - envName: BAO_PG_CONNECTION_URL
           secretName: openbao-db-cluster-app
-          secretKey: username
-        - envName: PGPASSWORD
-          secretName: openbao-db-cluster-app
-          secretKey: password
+          secretKey: uri
 
       gateway:
         httpRoute:
