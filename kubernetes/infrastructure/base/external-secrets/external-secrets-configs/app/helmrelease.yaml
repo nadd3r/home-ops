@@ -1,0 +1,10 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: external-secrets-configs
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: external-secrets-configs
+  interval: 1h
