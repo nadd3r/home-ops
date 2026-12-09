@@ -12,3 +12,10 @@ patches:
       - op: replace
         path: /spec/path
         value: ./kubernetes/infrastructure/production/external-secrets/openbao/app
+  - target:
+      kind: Kustomization
+      name: openbao-database
+    patch: |-
+      - op: replace
+        path: /spec/path
+        value: ./kubernetes/infrastructure/production/external-secrets/openbao/database
