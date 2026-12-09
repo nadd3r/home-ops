@@ -1,0 +1,11 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../../base/external-secrets/external-secrets-configs/app
+
+patches:
+  - target:
+      name: external-secrets-configs
+      kind: HelmRelease
+    path: ./helmrelease.yaml
