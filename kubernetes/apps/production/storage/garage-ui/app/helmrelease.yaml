@@ -16,7 +16,31 @@ spec:
     remediation:
       retries: 3
   values:
-    route:
-      main:
-        hostnames:
-          - "garageui.sud0.net"
+    config:
+      server:
+        domain: "garage-ui.sud0.net"
+        root_url: "https://garage-ui.sud0.net"
+      garage:
+        endpoint: "http://192.168.24.20:3900"
+        region: "us-east-1"
+        admin_endpoint: "http://192.168.24.20:3903"
+        existingSecret:
+          name: garage-ui-secrets
+          key: "GARAGE_UI_GARAGE_ADMIN_TOKEN"
+      auth:
+        admin:
+          enabled: false
+        oidc:
+          enabled: true
+          provider_name: "Authentik"
+          client_id: "C63FRFBzaVQNx5Q2S2AazgXe24erAr0MVYA9bBDz"
+          existingSecret:
+            name: garage-ui-secrets
+            key: "GARAGE_UI_AUTH_OIDC_CLIENT_SECRET"
+          scopes:
+            - openid
+            - profile
+            - email
+          issuer_url: "https://authentik.sud0.net/application/o/garage-ui/"
+          admin_role: "garage-admin"
+          role_attribute_path: "groups"
