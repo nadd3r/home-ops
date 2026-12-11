@@ -9,14 +9,12 @@ spec:
     name: cloudflare-tunnel
   interval: 1h
   values:
-    configMaps:
+    cloudflared:
       config:
-        data:
-          config.yaml: |-
-            ingress:
-              - hostname: "*.sud0.net"
-                originRequest:
-                  http2Origin: true
-                  originServerName: external.sud0.net
-                service: https://envoy-external.{{ .Release.Namespace }}.svc.cluster.local:443
-              - service: http_status:404
+        ingress:
+          - hostname: "*.sud0.net"
+            originRequest:
+              http2Origin: true
+              originServerName: external.sud0.net
+            service: https://envoy-external.{{ .Release.Namespace }}.svc.cluster.local:443
+          - service: http_status:404
