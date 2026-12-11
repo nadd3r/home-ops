@@ -26,7 +26,7 @@ spec:
         accessMode: "ReadWriteOnce"
     database:
       type: "postgresql"
-      existingSecret: "vaultwarden-db-app"
+      existingSecret: "vaultwarden-db-cluster-app"
       existingSecretKey: "uri"
     domain: "https://vaultwarden.example.net"
     trashAutoDeleteDays: 7
