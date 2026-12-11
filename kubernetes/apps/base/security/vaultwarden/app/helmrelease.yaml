@@ -16,73 +16,32 @@ spec:
     remediation:
       retries: 3
   values:
-    controllers:
-      vaultwarden:
-        type: deployment
-        replicas: 1
-        strategy: Recreate
-        annotations:
-          secret.reloader.stakater.com/reload: tls-vaultwarden
-        pod:
-          topologySpreadConstraints:
-            - maxSkew: 1
-              topologyKey: kubernetes.io/hostname
-              whenUnsatisfiable: DoNotSchedule
-              labelSelector:
-                matchLabels:
-                  app.kubernetes.io/controller: adguard
-                  app.kubernetes.io/name: *app
-        containers:
-          app:
-            image:
-              repository: docker.io/vaultwarden/server
-              tag: 1.37.5
-            envFrom:
-              - configMapRef:
-                  name: vaultwarden-env
-              - secretRef:
-                  name: vaultwarden-secrets
-            env:
-              - name: DATABASE_URL
-                secretKeyRef:
-                  name: vaultwarden-db-app
-                  key: uri
-            probes:
-              liveness:
-                enabled: false
-              readiness:
-                enabled: true
-                custom: true
-                spec:
-                  tcpSocket:
-                    port: 80
-                  initialDelaySeconds: 5
-                  periodSeconds: 10
-                  timeoutSeconds: 1
-                  failureThreshold: 3
-              startup:
-                enabled: false
-    service:
-      app:
-        forceRename: *app
-        controller: vaultwarden
-        ports:
-          http:
-            port: 80
-    route:
-      main:
-        hostnames:
-          - "vaultwarden.sud0.net"
-        parentRefs:
-          - name: envoy-external
-            namespace: network
-          - name: envoy-internal
-            namespace: network
-    persistence:
-      main:
-        enabled: true
-        type: persistentVolumeClaim
-        accessMode: ReadWriteOnce
-        size: 32Gi
-        globalMounts:
-          - path: /data
+    strategy:
+      type: Recreate
+    storage:
+      data:
+        name: "vaultwarden-data"
+        size: "15Gi"
+        path: "/data"
+        accessMode: "ReadWriteOnce"
+    database:
+      type: "postgresql"
+      existingSecret: "vaultwarden-db-app"
+      existingSecretKey: "uri"
+    domain: "https://vaultwarden.example.net"
+    trashAutoDeleteDays: 7
+    signupsAllowed: false
+    adminToken:
+      existingSecret: "vaultwarden-secrets"
+      existingSecretKey: "ADMIN_TOKEN"
+    httpRoute:
+      enabled: true
+      parentRefs:
+        - name: envoy-internal
+          namespace: network
+        - name: envoy-external
+          namespace: network
+      hostnames:
+        - vaultwarden.example.net
+      path: /
+      httpsRedirect: false

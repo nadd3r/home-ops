@@ -2,11 +2,49 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: vaultwarden
+  name: &app vaultwarden
 spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: vaultwarden
+  install:
+    remediation:
+      retries: -1
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
   values:
-    server:
-      route:
-        main:
-          hostnames:
-            - "vaultwarden.sud0.net"
+    pushNotifications:
+      enabled: true
+      existingSecret: "vaultwarden-secrets"
+      installationId:
+        existingSecretKey: "PUSH_INSTALLATION_ID"
+      installationKey:
+        existingSecretKey: "PUSH_INSTALLATION_KEY"
+    domain: "https://vaultwarden.sud0.net"
+    smtp:
+      existingSecret: "vaultwarden-secrets"
+      host: "mail.sud0.net"
+      security: "force_tls"
+      port: 465
+      from: "noreply@sud0.net"
+      fromName: "noreply@sud0.net"
+      username:
+        existingSecretKey: "SMTP_USERNAME"
+      password:
+        existingSecretKey: "SMTP_PASSWORD"
+    httpRoute:
+      hostnames:
+        - vaultwarden.sud0.net
+    sso:
+      enabled: true
+      existingSecret: "vaultwarden-secrets"
+      authority: "https://authentik.sud0.net/application/o/vaultwarden/"
+      scopes: "openid email profile offline_access"
+      onlySSO: true
+      clientId:
+        existingSecretKey: "SSO_CLIENT_ID"
+      clientSecret:
+        existingSecretKey: "SSO_CLIENT_SECRET"
