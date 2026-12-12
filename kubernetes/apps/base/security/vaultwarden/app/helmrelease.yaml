@@ -37,8 +37,6 @@ spec:
     httpRoute:
       enabled: true
       parentRefs:
-        - name: envoy-internal
-          namespace: network
         - name: envoy-external
           namespace: network
       hostnames:

@@ -22,7 +22,7 @@ spec:
         - name: AUTHENTIK_POSTGRESQL__PASSWORD
           valueFrom:
             secretKeyRef:
-              name: authentik-db-app
+              name: authentik-db-cluster-app
               key: password
         - name: AUTHENTIK_EMAIL__PORT
           value: "465"
@@ -50,9 +50,6 @@ spec:
             - "authentik.example.com"
           parentRefs:
             - name: envoy-external
-              namespace: network
-              sectionName: https
-            - name: envoy-internal
               namespace: network
               sectionName: https
     worker:
