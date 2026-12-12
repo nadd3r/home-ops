@@ -10,3 +10,6 @@ spec:
         main:
           hostnames:
             - "authentik.sud0.net"
+    authentik:
+      web:
+        base_url: "https://authentik.sud0.net"
