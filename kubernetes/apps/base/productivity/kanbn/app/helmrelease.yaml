@@ -62,7 +62,5 @@ spec:
         hostnames:
           - "kanbn.sud0.net"
         parentRefs:
-          - name: envoy-external
-            namespace: network
           - name: envoy-internal
             namespace: network
