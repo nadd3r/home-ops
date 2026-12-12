@@ -10,5 +10,5 @@ spec:
       cpu: 50m
       memory: 50Mi
     limits:
-      cpu: 500m
-      memory: 512Mi
+      cpu: 1
+      memory: 1Gi
