@@ -26,8 +26,12 @@ spec:
         accessMode: "ReadWriteOnce"
     database:
       type: "postgresql"
+      host: "vaultwarden-db-cluster-pooler-rw"
+      port: "5432"
+      dbName: "vaultwarden-db"
       existingSecret: "vaultwarden-db-cluster-app"
-      existingSecretKey: "uri"
+      existingSecretUserKey: "username"
+      existingSecretPasswordKey: "password"
     domain: "https://vaultwarden.example.net"
     trashAutoDeleteDays: 7
     signupsAllowed: false
