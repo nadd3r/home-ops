@@ -16,36 +16,8 @@ spec:
     remediation:
       retries: 3
   values:
-    controllers:
-      garage-ui:
-        type: deployment
-        replicas: 1
-        serviceAccount:
-          identifier: *app
-        strategy: Recreate
-        annotations:
-          secret.reloader.stakater.com/reload: tls-garage-ui
-        containers:
-          app:
-            image:
-              repository: docker.io/noooste/garage-ui
-              tag: latest
-            envFrom:
-              - configMapRef:
-                  name: garage-ui-env
-              - secretRef:
-                  name: garage-ui-secrets
-    service:
-      garage-ui:
-        forceRename: *app
-        controller: garage-ui
-        ports:
-          http:
-            port: 8080
-    route:
-      main:
-        hostnames:
-          - "garageui.example.com"
-        parentRefs:
-          - name: envoy-internal
-            namespace: network
+    config:
+      server:
+        domain: "garage-ui.example.net"
+        protocol: "https"
+        root_url: "https://garage-ui.example.net"
