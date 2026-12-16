@@ -1,0 +1,33 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: coder-db
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: cloudnative-pg-cluster
+    namespace: database
+  interval: 1h
+  values:
+    type: postgresql
+    version:
+      postgresql: "18"
+    mode: standalone
+    cluster:
+      instances: 3
+      storage:
+        size: 30Gi
+        storageClass: local-path
+      resources:
+        requests:
+          cpu: 200m
+          memory: 1Gi
+        limits:
+          cpu: 250m
+          memory: 2Gi
+      monitoring:
+        enabled: true
+      initdb:
+        database: coder-db
+        owner: coder

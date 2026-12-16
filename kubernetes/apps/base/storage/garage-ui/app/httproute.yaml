@@ -1,0 +1,21 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: garage-ui
+  namespace: storage
+spec:
+  hostnames:
+    - garage-ui.example.net
+  parentRefs:
+    - kind: Gateway
+      name: envoy-internal
+      namespace: network
+  rules:
+    - backendRefs:
+        - kind: Service
+          name: garage-ui
+          port: 80
+      matches:
+        - path:
+            type: PathPrefix
+            value: /
