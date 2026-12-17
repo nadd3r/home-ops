@@ -7,4 +7,4 @@ resources:
   - ./namespace.yaml
   - ./external-secrets/
   - ./openbao/
-  - ./external-secrets-config/
+  - ./external-secrets-configs/

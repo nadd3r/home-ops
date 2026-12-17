@@ -4,13 +4,13 @@ kind: HelmRelease
 metadata:
   name: &app garage-ui
 spec:
-  interval: 1h
   chartRef:
     kind: OCIRepository
     name: garage-ui
   install:
     remediation:
       retries: -1
+  interval: 1h
   upgrade:
     cleanupOnFail: true
     remediation:

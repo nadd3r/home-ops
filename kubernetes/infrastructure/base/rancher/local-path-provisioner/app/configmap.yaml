@@ -1,6 +1,6 @@
 ---
-kind: ConfigMap
 apiVersion: v1
+kind: ConfigMap
 metadata:
   name: local-path-config
   namespace: local-path-storage

@@ -1,3 +1,4 @@
+---
 renderers:
   flate:
     enabled: true

@@ -7,8 +7,8 @@ spec:
   chartRef:
     kind: OCIRepository
     name: kube-prometheus-stack
-  interval: 1h
   dependsOn: []
+  interval: 1h
   values:
     crds:
       enabled: true

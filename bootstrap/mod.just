@@ -28,7 +28,7 @@ talos-secret cluster:
 [private]
 [working-directory('../talos/' + cluster)]
 talos-apply cluster:
-    just log info "Applying talos config and bootstrapping" stage "{{ recipe_name() }}"
+    just log info "Applying Talos config and bootstrapping" stage "{{ recipe_name() }}"
     topf apply --auto-bootstrap --confirm=false
 
 [private]
@@ -49,7 +49,7 @@ talos-kubeconfig cluster:
 apps-crds:
     just log info "Applying CRDs" stage "{{ recipe_name() }}"
     if ! helmfile --file "{{ source_directory() }}/helmfile/crds.yaml" template --quiet | yq eval-all --exit-status 'select(.kind == "CustomResourceDefinition")' | kubectl apply --server-side --force-conflicts --filename -; then
-        just log fatal "Failed to apply crds"
+        just log fatal "Failed to apply CRDs"
     fi
 
 [private]
