@@ -1,3 +1,4 @@
+---
 # Disable built-in CNI to use Cilium
 machine:
   certSANs:
