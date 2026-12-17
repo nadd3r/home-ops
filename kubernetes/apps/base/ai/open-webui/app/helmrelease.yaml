@@ -4,13 +4,13 @@ kind: HelmRelease
 metadata:
   name: &app open-webui
 spec:
-  interval: 1h
   chartRef:
     kind: OCIRepository
     name: open-webui
   install:
     remediation:
       retries: -1
+  interval: 1h
   upgrade:
     cleanupOnFail: true
     remediation:

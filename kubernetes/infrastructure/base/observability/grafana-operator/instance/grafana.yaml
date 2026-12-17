@@ -56,6 +56,7 @@ spec:
             - name: grafana-data
               persistentVolumeClaim:
                 claimName: grafana-pvc
+  disableDefaultSecurityContext: All
   httpRoute:
     spec:
       hostnames:
@@ -71,4 +72,3 @@ spec:
         requests:
           storage: 5Gi
       storageClassName: ceph-block
-  disableDefaultSecurityContext: All

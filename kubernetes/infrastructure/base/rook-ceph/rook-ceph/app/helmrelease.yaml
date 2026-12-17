@@ -15,6 +15,6 @@ spec:
       enabled: true
     resources:
       requests:
-        cpu: 100m # unchangable
-        memory: 128Mi # unchangable
+        cpu: 100m # unchangeable
+        memory: 128Mi # unchangeable
       limits: {}
