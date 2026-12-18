@@ -1,0 +1,94 @@
+---
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  clusters:
+    name: Find clusters
+    runs-on: ubuntu-latest
+    outputs:
+      clusters: ${{ steps.clusters.outputs.clusters }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: List clusters
+        id: clusters
+        run: |
+          clusters="$(find kubernetes/clusters -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort | jq --raw-input --slurp --compact-output 'split("\n") | map(select(. != ""))')"
+          echo "clusters=${clusters}" >> "$GITHUB_OUTPUT"
+
+  kubeconform:
+    name: Kubeconform (${{ matrix.cluster }})
+    needs: clusters
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cluster: ${{ fromJSON(needs.clusters.outputs.clusters) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup tools
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: kubeconform kustomize yq
+
+      - name: Validate manifests
+        env:
+          CLUSTER: ${{ matrix.cluster }}
+        run: ./scripts/kubeconform.sh "$CLUSTER"
+
+  actions-lint:
+    name: Lint workflows
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup tools
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: actionlint shellcheck zizmor
+
+      - name: Run actionlint
+        run: actionlint
+
+      - name: Run zizmor
+        run: zizmor --format github .github/workflows
+
+  status:
+    name: Build Success
+    if: ${{ !cancelled() }}
+    needs: [clusters, kubeconform, actions-lint]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check job results
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for result in $RESULTS; do
+            if [[ "$result" != "success" ]]; then
+              echo "A required job did not succeed: $RESULTS"
+              exit 1
+            fi
+          done
