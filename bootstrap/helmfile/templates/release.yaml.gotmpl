@@ -1,3 +1,37 @@
-{{- $oci := fromYaml (readFile (printf "../../kubernetes/infrastructure/base/%s/%s/app/ocirepository.yaml" .Release.Namespace .Release.Name)) -}}
+{{- /*
+Resolves a release from the cluster's own Flux manifests so bootstrap installs
+exactly what Flux will later reconcile, overlays and patches included.
+
+Builds kubernetes/infrastructure/<cluster>/<namespace>/<release>/app with
+kustomize, then picks the HelmRelease named after the release and the
+OCIRepository its chartRef points to. Emits chart, version and values.
+
+Needs CLUSTER and KUBERNETES_DIR in the environment; `just bootstrap` sets both.
+*/ -}}
+{{- $dir := printf "%s/infrastructure/%s/%s/%s/app" (requiredEnv "KUBERNETES_DIR") (requiredEnv "CLUSTER") .Release.Namespace .Release.Name -}}
+{{- $docs := splitList "\n---\n" (exec "kustomize" (list "build" "--load-restrictor=LoadRestrictionsNone" $dir)) -}}
+{{- $hr := dict -}}
+{{- range $docs -}}
+{{- $doc := fromYaml . -}}
+{{- if and (eq (index $doc "kind") "HelmRelease") (eq (index $doc "metadata" "name") $.Release.Name) -}}
+{{- $hr = $doc -}}
+{{- end -}}
+{{- end -}}
+{{- if not $hr -}}
+{{- fail (printf "no HelmRelease named %q in %s" .Release.Name $dir) -}}
+{{- end -}}
+{{- $chartName := $hr.spec.chartRef.name -}}
+{{- $oci := dict -}}
+{{- range $docs -}}
+{{- $doc := fromYaml . -}}
+{{- if and (eq (index $doc "kind") "OCIRepository") (eq (index $doc "metadata" "name") $chartName) -}}
+{{- $oci = $doc -}}
+{{- end -}}
+{{- end -}}
+{{- if not $oci -}}
+{{- fail (printf "no OCIRepository named %q in %s" $chartName $dir) -}}
+{{- end -}}
 chart: {{ $oci.spec.url }}
 version: {{ $oci.spec.ref.tag }}
+values:
+{{ $hr.spec.values | default dict | toYaml | indent 2 }}
