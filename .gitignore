@@ -10,6 +10,7 @@ secrets.sops.yaml
 /cloudflare-tunnel.json
 /deploy.key
 /deploy.key.pub
+bootstrap/*/deploy-key.sops.yaml
 /flux-webhook-token.txt
 # Template config files
 /cluster.toml
