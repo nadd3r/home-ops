@@ -1,5 +1,5 @@
 ---
-clusterName: kubernetes
+clusterName: production
 clusterEndpoint: https://192.168.20.20:6443
 
 talosVersion: v1.14.8

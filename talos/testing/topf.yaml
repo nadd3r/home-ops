@@ -1,5 +1,5 @@
 ---
-clusterName: kubernetes
+clusterName: testing
 clusterEndpoint: https://192.168.20.220:6443
 
 talosVersion: v1.14.8
