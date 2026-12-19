@@ -9,6 +9,8 @@ spec:
     name: external-secrets
   interval: 1h
   values:
+    vault:
+      enableTokenCache: false
     leaderElect: true
     serviceMonitor:
       enabled: true
