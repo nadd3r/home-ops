@@ -143,51 +143,51 @@ url = "https://github.com/cilium/cilium-cli/releases/download/v0.20.3/cilium-win
 url_api = "https://api.github.com/repos/cilium/cilium-cli/releases/assets/739456161"
 
 [[tools.cloudflared]]
-version = "2026.12.0"
+version = "2026.12.2"
 backend = "aqua:cloudflare/cloudflared"
-specifiers = ["2026.12.0"]
+specifiers = ["2026.12.2"]
 
 [tools.cloudflared."platforms.linux-arm64"]
-checksum = "sha256:113022beb797eb4bb1fa4a32f451aac7ea013dbfad1a55ee22b59c424bf2d373"
+checksum = "sha256:4dcab96c353485a9b7f3919c2762f2875560553469460c821a696b6f16e2d947"
 checksum_source = "mise-versions"
-url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.0/cloudflared-linux-arm64"
-url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/827676377"
+url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-linux-arm64"
+url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/896959253"
 
 [tools.cloudflared."platforms.linux-arm64-musl"]
-checksum = "sha256:113022beb797eb4bb1fa4a32f451aac7ea013dbfad1a55ee22b59c424bf2d373"
+checksum = "sha256:4dcab96c353485a9b7f3919c2762f2875560553469460c821a696b6f16e2d947"
 checksum_source = "mise-versions"
-url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.0/cloudflared-linux-arm64"
-url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/827676377"
+url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-linux-arm64"
+url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/896959253"
 
 [tools.cloudflared."platforms.linux-x64"]
-checksum = "sha256:55a73f40dfac9bee4a3bde83d8e8ff9364ba35816c4921adca949dc4fb9ba3ef"
+checksum = "sha256:758796d8fdea3c095a6899865e50a7a80b99d12d63a6e0e881ac14dcb1da51c2"
 checksum_source = "mise-versions"
-url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.0/cloudflared-linux-amd64"
-url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/827675516"
+url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-linux-amd64"
+url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/896958609"
 
 [tools.cloudflared."platforms.linux-x64-musl"]
-checksum = "sha256:55a73f40dfac9bee4a3bde83d8e8ff9364ba35816c4921adca949dc4fb9ba3ef"
+checksum = "sha256:758796d8fdea3c095a6899865e50a7a80b99d12d63a6e0e881ac14dcb1da51c2"
 checksum_source = "mise-versions"
-url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.0/cloudflared-linux-amd64"
-url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/827675516"
+url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-linux-amd64"
+url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/896958609"
 
 [tools.cloudflared."platforms.macos-arm64"]
-checksum = "sha256:898c3fbb9660b56c1badc03e9cb978e9c503c206dc9ce611126da681de726d60"
+checksum = "sha256:9a01239dc2fbdb1af4b7ea7230db612069ae2e6a2ca4466ee70e18b04b7156e3"
 checksum_source = "mise-versions"
-url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.0/cloudflared-darwin-arm64.tgz"
-url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/827678870"
+url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-darwin-arm64.tgz"
+url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/896956640"
 
 [tools.cloudflared."platforms.macos-x64"]
-checksum = "sha256:09d1bf18ac1659e14d008e4111be2e312b0227173ace39f96219c8e1fa3bf5a7"
+checksum = "sha256:f64432dc7b116f78f70853900cc2bb2fd8bc2d9b38acd704b23dcdce2cacfa97"
 checksum_source = "mise-versions"
-url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.0/cloudflared-darwin-amd64.tgz"
-url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/827678431"
+url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-darwin-amd64.tgz"
+url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/896957065"
 
 [tools.cloudflared."platforms.windows-x64"]
-checksum = "sha256:d0e5ea55d46d0d28e5b55029f5a960b08751594634eb75e43652aeeb0082bcba"
+checksum = "sha256:6957105acaf646bd45a85f651057bde93738a7124dc41d6324f8abfe530a7264"
 checksum_source = "mise-versions"
-url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.0/cloudflared-windows-amd64.exe"
-url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/827679612"
+url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-windows-amd64.exe"
+url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/896961150"
 
 [[tools.flux2]]
 version = "2.10.2"
@@ -594,37 +594,37 @@ url = "https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform
 url_api = "https://api.github.com/repos/yannh/kubeconform/releases/assets/438612665"
 
 [[tools.kubectl]]
-version = "1.37.4"
+version = "1.38.0"
 backend = "aqua:kubernetes/kubernetes/kubectl"
-specifiers = ["1.37.4"]
+specifiers = ["1.38.0"]
 
 [tools.kubectl."platforms.linux-arm64"]
-checksum = "sha256:266da77a984d697e61062c7e37ddfee81b95804913ea7e564a9188a04784d871"
-url = "https://dl.k8s.io/v1.37.4/bin/linux/arm64/kubectl"
+checksum = "sha256:221b7e17e75568a6b65f8c73e8c2db5392784c0083328b83e9c80e603817eee0"
+url = "https://dl.k8s.io/v1.38.0/bin/linux/arm64/kubectl"
 
 [tools.kubectl."platforms.linux-arm64-musl"]
-checksum = "sha256:266da77a984d697e61062c7e37ddfee81b95804913ea7e564a9188a04784d871"
-url = "https://dl.k8s.io/v1.37.4/bin/linux/arm64/kubectl"
+checksum = "sha256:221b7e17e75568a6b65f8c73e8c2db5392784c0083328b83e9c80e603817eee0"
+url = "https://dl.k8s.io/v1.38.0/bin/linux/arm64/kubectl"
 
 [tools.kubectl."platforms.linux-x64"]
-checksum = "sha256:dbb78632a3ce9f64c5dbe98bf4200d3063ef67f806745cdf95caf0e1497f4ca8"
-url = "https://dl.k8s.io/v1.37.4/bin/linux/amd64/kubectl"
+checksum = "sha256:1926169e7cc6b4db41157ea544fb523ef2bf610602d2685839e5628fea9c6cdd"
+url = "https://dl.k8s.io/v1.38.0/bin/linux/amd64/kubectl"
 
 [tools.kubectl."platforms.linux-x64-musl"]
-checksum = "sha256:dbb78632a3ce9f64c5dbe98bf4200d3063ef67f806745cdf95caf0e1497f4ca8"
-url = "https://dl.k8s.io/v1.37.4/bin/linux/amd64/kubectl"
+checksum = "sha256:1926169e7cc6b4db41157ea544fb523ef2bf610602d2685839e5628fea9c6cdd"
+url = "https://dl.k8s.io/v1.38.0/bin/linux/amd64/kubectl"
 
 [tools.kubectl."platforms.macos-arm64"]
-checksum = "sha256:8d1fa50cc2f7d4bce004a0fd91c3e4d25cb4f8af4ba72c0ca2f6087c594b4e70"
-url = "https://dl.k8s.io/v1.37.4/bin/darwin/arm64/kubectl"
+checksum = "sha256:6a684d35df8804a63611144380b918cbcc0874a316f0c41917fbb1c167b2b978"
+url = "https://dl.k8s.io/v1.38.0/bin/darwin/arm64/kubectl"
 
 [tools.kubectl."platforms.macos-x64"]
-checksum = "sha256:c05ca5243893c412800aae8f5fbec76408775bc4df5bff20c0d174cc8a51f410"
-url = "https://dl.k8s.io/v1.37.4/bin/darwin/amd64/kubectl"
+checksum = "sha256:6794699814a5bb1f461b8ce06b6c4edde128273810d683032be8a2a752496f68"
+url = "https://dl.k8s.io/v1.38.0/bin/darwin/amd64/kubectl"
 
 [tools.kubectl."platforms.windows-x64"]
-checksum = "sha256:f167b827e2592ab050128d6d73c6d369fad6e6092b89c27ef1c48b923688acee"
-url = "https://dl.k8s.io/v1.37.4/bin/windows/amd64/kubectl.exe"
+checksum = "sha256:c3e0e4e867cb37aa0e84cb40d7a371701381d9d456798d5fa723dc3b440fbd63"
+url = "https://dl.k8s.io/v1.38.0/bin/windows/amd64/kubectl.exe"
 
 [[tools.kustomize]]
 version = "5.8.3"
@@ -674,130 +674,130 @@ url = "https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize/
 url_api = "https://api.github.com/repos/kubernetes-sigs/kustomize/releases/assets/621661357"
 
 [[tools.lefthook]]
-version = "2.3.2"
+version = "2.3.3"
 backend = "aqua:evilmartians/lefthook"
-specifiers = ["2.3.2"]
+specifiers = ["2.3.3"]
 
 [tools.lefthook."platforms.linux-arm64"]
-checksum = "sha256:41dc054445228747dacbac5f49ff37348e393a8cedfb75b293f3dc42d6d76765"
-url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.2/lefthook_2.3.2_Linux_aarch64.gz"
-url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/846505082"
+checksum = "sha256:fe05b520e4f56b548d11c628d3b6d10728d2f685e9f14456ee0d0e5e2de2b967"
+url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_Linux_aarch64.gz"
+url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/878352004"
 provenance = "github-attestations"
 
 [tools.lefthook."platforms.linux-arm64-musl"]
-checksum = "sha256:41dc054445228747dacbac5f49ff37348e393a8cedfb75b293f3dc42d6d76765"
-url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.2/lefthook_2.3.2_Linux_aarch64.gz"
-url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/846505082"
+checksum = "sha256:fe05b520e4f56b548d11c628d3b6d10728d2f685e9f14456ee0d0e5e2de2b967"
+url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_Linux_aarch64.gz"
+url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/878352004"
 provenance = "github-attestations"
 
 [tools.lefthook."platforms.linux-x64"]
-checksum = "sha256:19fe5263ed5f1139f68c43b7d36427e087f2284f8cec5ae7860acce9cbf0e64f"
-url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.2/lefthook_2.3.2_Linux_x86_64.gz"
-url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/846504938"
+checksum = "sha256:bea48e8c288466c8cd8a4dfbda120ccbab011c69d1b567f799f9f439f1df62f8"
+url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_Linux_x86_64.gz"
+url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/878351916"
 provenance = "github-attestations"
 
 [tools.lefthook."platforms.linux-x64-musl"]
-checksum = "sha256:19fe5263ed5f1139f68c43b7d36427e087f2284f8cec5ae7860acce9cbf0e64f"
-url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.2/lefthook_2.3.2_Linux_x86_64.gz"
-url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/846504938"
+checksum = "sha256:bea48e8c288466c8cd8a4dfbda120ccbab011c69d1b567f799f9f439f1df62f8"
+url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_Linux_x86_64.gz"
+url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/878351916"
 provenance = "github-attestations"
 
 [tools.lefthook."platforms.macos-arm64"]
-checksum = "sha256:bb45e1f599b36e84d113de71661fc46842748f858f7185a180f93b22058e9ddf"
-url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.2/lefthook_2.3.2_MacOS_arm64.gz"
-url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/846504973"
+checksum = "sha256:7263bd64b50c92107b132bce734b365318ac87cdfa6d020b471795fd99c0bbfd"
+url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_MacOS_arm64.gz"
+url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/878351725"
 provenance = "github-attestations"
 
 [tools.lefthook."platforms.macos-x64"]
-checksum = "sha256:f9c32985bb5220cd48ec804c4e848c9b79ca833dde7fb9c39bbd3ee451ad0928"
-url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.2/lefthook_2.3.2_MacOS_x86_64.gz"
-url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/846504987"
+checksum = "sha256:1396dee8c16e67812cbded4ccb32c93798fe22d0e067ee801af2932f89b3ff3e"
+url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_MacOS_x86_64.gz"
+url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/878351759"
 provenance = "github-attestations"
 
 [tools.lefthook."platforms.windows-x64"]
-checksum = "sha256:70b6be4a1ce7548b3299393a99584c6198b496ec29af36f2f761a1e15d1829c5"
-url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.2/lefthook_2.3.2_Windows_x86_64.gz"
-url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/846504933"
+checksum = "sha256:a6fccfa540d661f9e7f494fb547e37a432de717045d800fd802ddfc29ee113b9"
+url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.3/lefthook_2.3.3_Windows_x86_64.gz"
+url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/878351912"
 provenance = "github-attestations"
 
 [[tools.node]]
-version = "26.15.0"
+version = "26.15.1"
 backend = "core:node"
-specifiers = ["26.15.0"]
+specifiers = ["26.15.1"]
 
 [tools.node."platforms.linux-arm64"]
-checksum = "sha256:7fee839b2ac4e5f1ed4cf56c2e484b317e9ca8e06b7829fa10ba465a98251e67"
-url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-linux-arm64.tar.gz"
+checksum = "sha256:445cbe20f8dd106dabd470c81bcb0f7758684dac81dc2b68dffcb8af6de927b5"
+url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-linux-arm64.tar.gz"
 
 [tools.node."platforms.linux-arm64-musl"]
-checksum = "sha256:0627d69272f0f6a5e039ab6181886a58fb61c2a4f01f7988c04393551133008c"
-url = "https://unofficial-builds.nodejs.org/download/release/v26.15.0/node-v26.15.0-linux-arm64-musl.tar.gz"
+checksum = "sha256:27d40f7d5b93efedd7af56fc00ee1e4646ff0a33f6593d627c1c3b1ea6bfd28f"
+url = "https://unofficial-builds.nodejs.org/download/release/v26.15.1/node-v26.15.1-linux-arm64-musl.tar.gz"
 
 [tools.node."platforms.linux-x64"]
-checksum = "sha256:a531f5c08156828506cb0db029ef0ed4c4411482a2961763bcb1408ff2dbc0c0"
-url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-linux-x64.tar.gz"
+checksum = "sha256:1866b4e5a0116e006cdffd40c32980429760613406df18fa5e8900efd0a662cd"
+url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-linux-x64.tar.gz"
 
 [tools.node."platforms.linux-x64-musl"]
-checksum = "sha256:533401eda25d4f517d668d1f93bc586eca1e120ca9d68f966518fd4268cfa352"
-url = "https://unofficial-builds.nodejs.org/download/release/v26.15.0/node-v26.15.0-linux-x64-musl.tar.gz"
+checksum = "sha256:efee4f064dca7445b102877948808658147747db940a8fa0b786c64c543e37a4"
+url = "https://unofficial-builds.nodejs.org/download/release/v26.15.1/node-v26.15.1-linux-x64-musl.tar.gz"
 
 [tools.node."platforms.macos-arm64"]
-checksum = "sha256:6de622de10ad1bd66a25d6d5d9cef09aafc9b9985a79e83dfa0d52f0c93be406"
-url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-darwin-arm64.tar.gz"
+checksum = "sha256:61736b6519adcc3142aba5a7cffe0763cd750f96b58a27ea4c95f109d9fe6515"
+url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-darwin-arm64.tar.gz"
 
 [tools.node."platforms.macos-x64"]
-checksum = "sha256:4cb7bb2d4757f21159359588d340a77df31c6055af4948e0891de910474f7f06"
-url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-darwin-x64.tar.gz"
+checksum = "sha256:e03baed9ebdf74d98987bff133984d3546458ace517fe6669c6e995ff0c61a32"
+url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-darwin-x64.tar.gz"
 
 [tools.node."platforms.windows-x64"]
-checksum = "sha256:879421a4c4fc4c77a55c8e12ac1e1dadb3c4d4a52292d89d86a853468ba97f53"
-url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-win-x64.zip"
+checksum = "sha256:d2547f11d5f9b9d227c73ae32ce7c47ea9acfdf1fe77421268909c5e0c37de1e"
+url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x64.zip"
 
 [[tools.openbao]]
-version = "v2.7.3"
+version = "v2.7.4"
 backend = "aqua:openbao/openbao/bao"
-specifiers = ["v2.7.3"]
+specifiers = ["v2.7.4"]
 
 [tools.openbao."platforms.linux-arm64"]
-checksum = "sha256:b505b07af4206fdf0e81b747fcb7e9e63f2c2b05e26ead973cce62d0ed07d0e0"
-url = "https://github.com/openbao/openbao/releases/download/v2.7.3/openbao_2.7.3_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/openbao/openbao/releases/assets/768932835"
+checksum = "sha256:983ce6e4c9bc431d2f8767f72286bb4989859c3526ecc30c529d2c36a7c098b8"
+url = "https://github.com/openbao/openbao/releases/download/v2.7.4/openbao_2.7.4_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/openbao/openbao/releases/assets/897865584"
 provenance = "cosign"
 
 [tools.openbao."platforms.linux-arm64-musl"]
-checksum = "sha256:b505b07af4206fdf0e81b747fcb7e9e63f2c2b05e26ead973cce62d0ed07d0e0"
-url = "https://github.com/openbao/openbao/releases/download/v2.7.3/openbao_2.7.3_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/openbao/openbao/releases/assets/768932835"
+checksum = "sha256:983ce6e4c9bc431d2f8767f72286bb4989859c3526ecc30c529d2c36a7c098b8"
+url = "https://github.com/openbao/openbao/releases/download/v2.7.4/openbao_2.7.4_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/openbao/openbao/releases/assets/897865584"
 provenance = "cosign"
 
 [tools.openbao."platforms.linux-x64"]
-checksum = "sha256:131df9a21cf3dd2dff47107110b369c9974cbdaa482bcbc723b81b3403c68ecd"
-url = "https://github.com/openbao/openbao/releases/download/v2.7.3/openbao_2.7.3_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/openbao/openbao/releases/assets/768932611"
+checksum = "sha256:07da74902ea02b35acf06dd5e446e02fd8dd982f82ca06a0ae6c4e27a38d0cd4"
+url = "https://github.com/openbao/openbao/releases/download/v2.7.4/openbao_2.7.4_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/openbao/openbao/releases/assets/897865110"
 provenance = "cosign"
 
 [tools.openbao."platforms.linux-x64-musl"]
-checksum = "sha256:131df9a21cf3dd2dff47107110b369c9974cbdaa482bcbc723b81b3403c68ecd"
-url = "https://github.com/openbao/openbao/releases/download/v2.7.3/openbao_2.7.3_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/openbao/openbao/releases/assets/768932611"
+checksum = "sha256:07da74902ea02b35acf06dd5e446e02fd8dd982f82ca06a0ae6c4e27a38d0cd4"
+url = "https://github.com/openbao/openbao/releases/download/v2.7.4/openbao_2.7.4_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/openbao/openbao/releases/assets/897865110"
 provenance = "cosign"
 
 [tools.openbao."platforms.macos-arm64"]
-checksum = "sha256:1189f85499b36c0134e8e6bf0bffe71dfe1b085ab5d223324a5bccc2a59d62f7"
-url = "https://github.com/openbao/openbao/releases/download/v2.7.3/openbao_2.7.3_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/openbao/openbao/releases/assets/768932097"
+checksum = "sha256:b6eeaff4e61f884b497ce7eaf5324e9689747b93f5138dac9f53fdc915859791"
+url = "https://github.com/openbao/openbao/releases/download/v2.7.4/openbao_2.7.4_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/openbao/openbao/releases/assets/897864207"
 provenance = "cosign"
 
 [tools.openbao."platforms.macos-x64"]
-checksum = "sha256:fff61d45dd5ca7bbae8668fc07e9d6c7a6662e94e5cdf729b798a8cfcb3a8196"
-url = "https://github.com/openbao/openbao/releases/download/v2.7.3/openbao_2.7.3_darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/openbao/openbao/releases/assets/768932021"
+checksum = "sha256:e2a123f91a24b9c068ad5709c3fc5f81b716190a7129b7ec3497a55fc746115e"
+url = "https://github.com/openbao/openbao/releases/download/v2.7.4/openbao_2.7.4_darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/openbao/openbao/releases/assets/897864053"
 provenance = "cosign"
 
 [tools.openbao."platforms.windows-x64"]
-checksum = "sha256:969e4872b21eeee7c9b4cd312e77027e624528ca7bc9dc2361311b97e34e6e90"
-url = "https://github.com/openbao/openbao/releases/download/v2.7.3/openbao_2.7.3_windows_amd64.zip"
-url_api = "https://api.github.com/repos/openbao/openbao/releases/assets/768934018"
+checksum = "sha256:4d3b5085cc53e2323ff665d2146ed2920957abaec5150a7e641ca5153e768b96"
+url = "https://github.com/openbao/openbao/releases/download/v2.7.4/openbao_2.7.4_windows_amd64.zip"
+url_api = "https://api.github.com/repos/openbao/openbao/releases/assets/897868037"
 provenance = "cosign"
 
 [[tools.oxfmt]]
@@ -998,50 +998,50 @@ url = "https://github.com/helmfile/vals/releases/download/v0.53.0/vals_0.53.0_wi
 url_api = "https://api.github.com/repos/helmfile/vals/releases/assets/839173992"
 
 [[tools.yq]]
-version = "4.54.3"
+version = "4.55.1"
 backend = "aqua:mikefarah/yq"
-specifiers = ["4.54.3"]
+specifiers = ["4.55.1"]
 
 [tools.yq."platforms.linux-arm64"]
-checksum = "sha256:89f69310b61b68d1245065a1241d1fc843f7a36cd6103ffd77ad987613bd1b67"
-url = "https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_linux_arm64"
-url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/726219924"
+checksum = "sha256:69d0349df0e6b6bcedc7261d4672c09169505fbbbce277e4a20dcec8ee7580e9"
+url = "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_linux_arm64"
+url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/872912767"
 provenance = "cosign"
 
 [tools.yq."platforms.linux-arm64-musl"]
-checksum = "sha256:89f69310b61b68d1245065a1241d1fc843f7a36cd6103ffd77ad987613bd1b67"
-url = "https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_linux_arm64"
-url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/726219924"
+checksum = "sha256:69d0349df0e6b6bcedc7261d4672c09169505fbbbce277e4a20dcec8ee7580e9"
+url = "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_linux_arm64"
+url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/872912767"
 provenance = "cosign"
 
 [tools.yq."platforms.linux-x64"]
-checksum = "sha512:878ae8d298d3e1159b9272a093618f4aee78fa118b2d4c2947c90e54f80defda9914e7a42ce5465af523d704b15aeaef9b36b88347bc65d21c13ad6339bf54b7"
-url = "https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_linux_amd64"
-url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/726219936"
+checksum = "sha256:6e92be74575f4a03255b0aff9f7fcba37071a26c955387d4f62ca21ed4e190e9"
+url = "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_linux_amd64"
+url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/872912761"
 provenance = "cosign"
 
 [tools.yq."platforms.linux-x64-musl"]
-checksum = "sha256:129534601871538efe0ba4c5e62a34fb1d5f469bcb975c4fddeb467d82974973"
-url = "https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_linux_amd64"
-url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/726219936"
+checksum = "sha256:6e92be74575f4a03255b0aff9f7fcba37071a26c955387d4f62ca21ed4e190e9"
+url = "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_linux_amd64"
+url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/872912761"
 provenance = "cosign"
 
 [tools.yq."platforms.macos-arm64"]
-checksum = "sha256:a2aebb93b5bdcb61bb76f630e42a0ef6a3ee10842a6516cd7b9e4080786ec593"
-url = "https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_darwin_arm64"
-url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/726219940"
+checksum = "sha256:62907c8dd0e5b1679716271c7f9b1e21f09678f0a2d3b02cbad27d86b3189c13"
+url = "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_darwin_arm64"
+url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/872912765"
 provenance = "cosign"
 
 [tools.yq."platforms.macos-x64"]
-checksum = "sha256:96d5105ffd693d6845c54fbd825b2d1bbdb8619e0a2ce6af95e5654e841e0984"
-url = "https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_darwin_amd64"
-url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/726219934"
+checksum = "sha256:112156510d0b78a31ed1a6dc7277bf6c7e7b8914a5792e6df3864614e2947a4d"
+url = "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_darwin_amd64"
+url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/872912780"
 provenance = "cosign"
 
 [tools.yq."platforms.windows-x64"]
-checksum = "sha256:066ea0a09a282e47588ec1e1867280ff5ede458f7183617a2d99012e4e34f18a"
-url = "https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_windows_amd64.exe"
-url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/726219881"
+checksum = "sha256:a9d709afb70d6ac5dc1a4e710560158c856b62041ca2759aa7fdb2b1f8929878"
+url = "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_windows_amd64.exe"
+url_api = "https://api.github.com/repos/mikefarah/yq/releases/assets/872912728"
 provenance = "cosign"
 
 [[tools.zizmor]]
