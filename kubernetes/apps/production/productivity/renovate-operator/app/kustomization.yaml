@@ -6,6 +6,7 @@ resources:
   - ./externalsecret.yaml
   - ./renovatejob.yaml
   - ./configmap.yaml
+  - ./githubaccesstoken.yaml
 
 patches:
   - target:
