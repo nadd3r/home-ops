@@ -7,8 +7,8 @@ spec:
   schedule: "0 20 * * 6"
   discoveryFilters:
     - "nadd3r/home-ops"
-  image: renovate/renovate:45.30.9
-  secretRef: "renovate-secrets"
+  image: renovate/renovate:45.44.0
+  secretRef: "renovate-operator-secrets"
   provider:
     name: github
   parallelism: 5
@@ -32,8 +32,8 @@ spec:
   schedule: "0 20 * * 6"
   discoveryFilters:
     - "nadd3r/helm-charts"
-  image: renovate/renovate:45.30.9
-  secretRef: "renovate-secrets"
+  image: renovate/renovate:45.44.0
+  secretRef: "renovate-operator-secrets"
   provider:
     name: github
   parallelism: 5
