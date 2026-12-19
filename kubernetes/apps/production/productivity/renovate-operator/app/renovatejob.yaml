@@ -8,7 +8,7 @@ spec:
   discoveryFilters:
     - "nadd3r/home-ops"
   image: renovate/renovate:45.44.0
-  secretRef: "renovate-operator-secrets"
+  secretRef: "renovate-secrets"
   provider:
     name: github
   parallelism: 1
@@ -21,7 +21,7 @@ spec:
       memory: "1Gi"
   renovateConfig:
     configMapRef:
-      name: renovate-operator-config
+      name: renovate-config
       key: home-ops.json5
 ---
 apiVersion: renovate-operator.mogenius.com/v1alpha1
@@ -33,7 +33,7 @@ spec:
   discoveryFilters:
     - "nadd3r/helm-charts"
   image: renovate/renovate:45.44.0
-  secretRef: "renovate-operator-secrets"
+  secretRef: "renovate-secrets"
   provider:
     name: github
   parallelism: 1
@@ -46,5 +46,5 @@ spec:
       memory: "1Gi"
   renovateConfig:
     configMapRef:
-      name: renovate-operator-config
+      name: renovate-config
       key: helm-charts.json5
