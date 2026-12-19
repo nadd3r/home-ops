@@ -1,0 +1,29 @@
+apiVersion: externalservices.io/v1alpha1
+kind: ExternalService
+metadata:
+  name: dockhand-external
+spec:
+  backends:
+    - name: pi1
+      address: 192.168.54.2
+
+  ports:
+    - name: http
+      port: 3000
+      protocol: TCP
+
+  healthCheck:
+    type: HTTP
+    schedule: "0 * * * *"
+    path: /api/health
+
+  httpRoute:
+    parentRefs:
+      - name: envoy-internal
+        namespace: network
+        sectionName: https
+    hostnames:
+      - dockhand.sud0.net
+    rules:
+      - path: /
+        pathType: Prefix

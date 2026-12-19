@@ -1,0 +1,21 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../base/external-services/external-services/ks.yaml
+
+patches:
+  - target:
+      kind: Kustomization
+      name: external-services-operator
+    patch: |-
+      - op: replace
+        path: /spec/path
+        value: ./kubernetes/apps/production/external-services/external-services/app
+  - target:
+      kind: Kustomization
+      name: external-services
+    patch: |-
+      - op: replace
+        path: /spec/path
+        value: ./kubernetes/apps/production/external-services/external-services/services

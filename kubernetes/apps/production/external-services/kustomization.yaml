@@ -5,5 +5,4 @@ namespace: external-services
 
 resources:
   - ./namespace.yaml
-  - ./truenas/
-  - ./dockhand/
+  - ./external-services/
