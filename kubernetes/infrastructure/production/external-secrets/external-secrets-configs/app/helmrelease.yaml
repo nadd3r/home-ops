@@ -20,6 +20,8 @@ spec:
                 serviceAccountRef:
                   name: external-secrets
                   namespace: external-secrets
+                  audiences:
+                    - vault
             path: kv
             server: http://openbao:8200
             version: v2
