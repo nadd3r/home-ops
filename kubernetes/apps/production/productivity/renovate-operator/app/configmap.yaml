@@ -2,7 +2,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: renovate-operator-config
+  name: renovate-config
 data:
   home-ops.json5: |
     {
