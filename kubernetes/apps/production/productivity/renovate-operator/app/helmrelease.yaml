@@ -12,6 +12,10 @@ spec:
     route:
       hostnames:
         - renovate.sud0.net
+    webhook:
+      route:
+        hostnames:
+          - renovate-webhook.sud0.net
     authorization:
       defaults:
         readerGroups:
