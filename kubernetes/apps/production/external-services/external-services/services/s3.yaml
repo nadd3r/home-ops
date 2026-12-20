@@ -1,0 +1,30 @@
+apiVersion: externalservices.io/v1alpha1
+kind: ExternalService
+metadata:
+  name: s3-external
+spec:
+  backends:
+    - name: truenas-internal
+      address: 192.168.20.100
+
+  ports:
+    - name: http
+      port: 9000
+      protocol: TCP
+
+  healthCheck:
+    type: HTTP
+    schedule: "0 * * * *"
+    path: /
+    expectedStatus: "403"
+
+  httpRoute:
+    parentRefs:
+      - name: envoy-external
+        namespace: network
+        sectionName: https
+    hostnames:
+      - s3.sud0.net
+    rules:
+      - path: /
+        pathType: Prefix
