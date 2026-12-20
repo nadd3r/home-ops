@@ -31,3 +31,11 @@ spec:
           sectionName: https
     webhook:
       enabled: true
+      route:
+        enabled: true
+        hostnames:
+          - renovate-webhook.example.net
+        parentRefs:
+          - name: envoy-external
+            namespace: network
+            sectionName: https
