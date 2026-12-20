@@ -26,6 +26,11 @@ spec:
       secretRef:
         name: renovate-webhook-token
         key: webhook_token
+    sync:
+      enabled: true
+      secretRef:
+        name: renovate-webhook-token
+        key: webhook_token
   renovateConfig:
     configMapRef:
       name: renovate-config
@@ -54,6 +59,11 @@ spec:
   webhook:
     enabled: true
     authentication:
+      enabled: true
+      secretRef:
+        name: renovate-webhook-token
+        key: webhook_token
+    sync:
       enabled: true
       secretRef:
         name: renovate-webhook-token
