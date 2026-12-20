@@ -39,6 +39,3 @@ spec:
           - name: envoy-external
             namespace: network
             sectionName: https
-    extraEnv:
-      - name: RENOVATE_DEPENDENCY_DASHBOARD
-        value: '{"footer": "- [ ] <!-- manual job -->Check this box to trigger a request for Renovate to run again on this repository"}'

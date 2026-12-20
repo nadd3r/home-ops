@@ -4,6 +4,9 @@ kind: RenovateJob
 metadata:
   name: home-ops
 spec:
+  extraEnv:
+    - name: RENOVATE_DEPENDENCY_DASHBOARD
+      value: '{"footer": "- [ ] <!-- manual job -->Check this box to trigger a request for Renovate to run again on this repository"}'
   schedule: "0 20 * * 6"
   discoveryFilters:
     - "nadd3r/home-ops"
@@ -41,6 +44,9 @@ kind: RenovateJob
 metadata:
   name: helm-charts
 spec:
+  extraEnv:
+    - name: RENOVATE_DEPENDENCY_DASHBOARD
+      value: '{"footer": "- [ ] <!-- manual job -->Check this box to trigger a request for Renovate to run again on this repository"}'
   schedule: "0 20 * * 6"
   discoveryFilters:
     - "nadd3r/helm-charts"
