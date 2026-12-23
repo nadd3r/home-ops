@@ -4,3 +4,9 @@ kind: Kustomization
 resources:
   - ../../../../base/productivity/kanbn/app
   - ./externalsecret.yaml
+
+patches:
+  - target:
+      kind: HelmRelease
+      name: kanbn
+    path: ./helmrelease.yaml
