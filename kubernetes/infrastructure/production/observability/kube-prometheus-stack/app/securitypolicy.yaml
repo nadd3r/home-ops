@@ -2,17 +2,27 @@
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: SecurityPolicy
 metadata:
-  name: oidc-example
+  name: prometheus-authentik
 spec:
   targetRefs:
     - group: gateway.networking.k8s.io
       kind: HTTPRoute
-      name: kube-prometheus-stack-prometheus
-  oidc:
-    provider:
-      issuer: "https://authentik.sud0.net/application/o/prometheus"
-    clientID: "fjSxpGFzuIBm3Ur9o4HoaI9z2NcnwczcSabMvVCP"
-    clientSecret:
-      name: "app-client-secret"
-    redirectURL: "https://prometheus.sud0.net/oauth2/callback"
-    logoutPath: "/logout"
+      name: prometheus
+  extAuth:
+    failOpen: false
+    headersToExtAuth:
+      - cookie
+      - authorization
+    http:
+      backendRefs:
+        - name: ak-outpost-authentik-embedded-outpost
+          namespace: security
+          port: 9000
+      path: /outpost.goauthentik.io/auth/envoy
+      headersToBackend:
+        - set-cookie
+        - x-authentik-username
+        - x-authentik-groups
+        - x-authentik-email
+        - x-authentik-name
+        - x-authentik-uid
