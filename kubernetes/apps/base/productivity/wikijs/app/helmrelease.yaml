@@ -1,0 +1,43 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app wikijs
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: wikijs
+  install:
+    remediation:
+      retries: -1
+  interval: 1h
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  values:
+    admin:
+      email: admin@example.net
+      existingSecret: wikijs-secrets
+      existingSecretPasswordKey: admin-password
+    httpRoute:
+      enabled: true
+      parentRefs:
+        - name: envoy-internal
+          namespace: network
+          sectionName: https
+      hostnames:
+        - wikijs.example.net
+    postgresql:
+      enabled: false
+    externalDatabase:
+      parameters:
+        host: wikijs-db-cluster-pooler-rw
+        port: 5432
+        database: wikijs-db
+        user: wikijs
+        existingSecret: wikijs-db-cluster-app
+        existingSecretPasswordKey: password
+      ssl:
+        enabled: false
+        existingSecret: wikijs-db-cluster-ca

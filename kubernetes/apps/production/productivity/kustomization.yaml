@@ -7,3 +7,4 @@ resources:
   - ./namespace.yaml
   - ./kanbn/
   - ./renovate-operator/
+  - ./wikijs/
