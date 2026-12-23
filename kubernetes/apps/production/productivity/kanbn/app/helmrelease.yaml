@@ -1,0 +1,38 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app kanbn
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: kanbn
+  install:
+    remediation:
+      retries: -1
+  interval: 1h
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  values:
+    httpRoute:
+      hostnames:
+        - kanbn.sud0.net
+    kan:
+      baseUrl: https://kanbn.sud0.net
+      oidc:
+        discoveryUrl: https://authentik.sud0.net/application/o/kanbn/.well-known/openid-configuration
+        existingSecret:
+          name: kanbn-secrets
+      storage:
+        region: us-east-1
+        endpoint: https://s3.sud0.net
+        forcePathStyle: true
+        publicUrl: https://s3.sud0.net
+        domain: s3.sud0.net
+        avatarBucket: kanbn-avatars
+        attachmentsBucket: kanbn-attachments
+        avatarUploadLimits: 10485760
+        existingSecret:
+          name: kanbn-secrets
