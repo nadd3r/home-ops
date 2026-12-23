@@ -3,15 +3,15 @@ apiVersion: gateway.networking.k8s.io/v1beta1
 kind: ReferenceGrant
 metadata:
   name: allow-prometheus-authentik-outpost
-  namespace: observability
+  namespace: security
 spec:
   from:
     - group: gateway.networking.k8s.io
       kind: HTTPRoute
-      namespace: ai
+      namespace: observability
     - group: gateway.envoyproxy.io
       kind: SecurityPolicy
-      namespace: ai
+      namespace: observability
   to:
     - group: ""
       kind: Service
