@@ -25,6 +25,8 @@ spec:
         discoveryUrl: https://authentik.sud0.net/application/o/kanbn/.well-known/openid-configuration
         existingSecret:
           name: kanbn-secrets
+      auth:
+        allowCredentials: false
       storage:
         region: us-east-1
         endpoint: https://s3.sud0.net
