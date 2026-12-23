@@ -1,0 +1,23 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app wikijs
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: wikijs
+  install:
+    remediation:
+      retries: -1
+  interval: 1h
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  values:
+    admin:
+      email: admin@sud0.net
+    httpRoute:
+      hostnames:
+        - wikijs.sud0.net
