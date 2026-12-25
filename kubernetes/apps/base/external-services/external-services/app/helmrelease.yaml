@@ -17,7 +17,7 @@ spec:
       prometheusRule:
         alerts:
           healthChecksStale:
-            for: 1h
+            staleAfterSeconds: 3600
     prometheusRule:
       enabled: true
     operator:
