@@ -15,6 +15,8 @@ spec:
       postgresql: "18"
     mode: standalone
     cluster:
+      affinity:
+        podAntiAffinityType: required
       instances: 3
       storage:
         size: 30Gi
