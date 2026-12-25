@@ -17,6 +17,7 @@ spec:
     cluster:
       affinity:
         podAntiAffinityType: required
+        topologyKey: kubernetes.io/hostname
       instances: 3
       storage:
         size: 30Gi
