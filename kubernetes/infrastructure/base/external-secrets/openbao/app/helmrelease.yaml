@@ -16,6 +16,7 @@ spec:
     csi:
       enabled: false
     server:
+      updateStrategyType: "RollingUpdate"
       dataStorage:
         enabled: false
       ha:
