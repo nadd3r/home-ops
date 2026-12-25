@@ -19,6 +19,9 @@ spec:
     expectedStatus: "403"
 
   httpRoute:
+    annotations:
+      gatus.home-operations.com/endpoint: |-
+        conditions: ["[STATUS] == 403"]
     parentRefs:
       - name: envoy-external
         namespace: network

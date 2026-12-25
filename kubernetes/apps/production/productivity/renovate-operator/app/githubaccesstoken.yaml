@@ -9,8 +9,6 @@ spec:
   repositories:
     - home-ops
     - helm-charts
-  permissions:
-    contents: read
   auth:
     privateKey:
       secretRef:
