@@ -12,3 +12,10 @@ patches:
       - op: replace
         path: /spec/path
         value: ./kubernetes/infrastructure/production/database/cloudnative-pg/app
+  - target:
+      kind: Kustomization
+      name: plugin-barman-cloud
+    patch: |-
+      - op: replace
+        path: /spec/path
+        value: ./kubernetes/infrastructure/production/database/cloudnative-pg/plugin
