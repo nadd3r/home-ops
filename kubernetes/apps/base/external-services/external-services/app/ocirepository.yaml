@@ -10,6 +10,6 @@ spec:
     operation: copy
   provider: generic
   ref:
-    tag: 0.7.0
+    tag: 0.7.2
   timeout: 60s
   url: oci://ghcr.io/nadd3r/helm-charts/external-services
