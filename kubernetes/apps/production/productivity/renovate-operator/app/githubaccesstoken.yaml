@@ -9,6 +9,7 @@ spec:
   repositories:
     - home-ops
     - helm-charts
+    - external-services-operator
   auth:
     privateKey:
       secretRef:
