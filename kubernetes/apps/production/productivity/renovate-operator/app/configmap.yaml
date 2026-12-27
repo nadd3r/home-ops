@@ -116,9 +116,8 @@ data:
           matchDatasources: ["helm"],
           matchPackageNames: ["*"],
           group: {
-            commitMessageTopic: "{{{grouName}}} group",
+            commitMessageTopic: "{{{groupName}}} group",
           },
-          minimumGroupSize: 1,
         },
         {
           matchDatasources: ["helm"],
@@ -141,15 +140,62 @@ data:
     {
       $schema: "https://docs.renovatebot.com/renovate-schema.json",
       extends: [
-        "github>home-operations/renovate-presets#8.1.0",
-        "github>home-operations/renovate-presets//apps/grafanaDashboards.json5#8.1.0",
-        "github>home-operations/renovate-presets//apps/talosFactory.json5#8.1.0",
+        "github>home-operations/renovate-presets#12.0.0",
+        "docker:pinDigests",
         ":timezone(America/New_York)",
       ],
-      lockFileMaintenance: {
-        enabled: true,
-        schedule: ["before 3am on the first day of the month"],
-        commitMessageExtra: "({{manager}})",
-        additionalBranchPrefix: "{{manager}}-",
-      },
+      postUpdateOptions: ["gomodTidy", "gomodUpdateImportPaths"],
+      packageRules: [
+        // Version rules
+        {
+          // The go directive is a minimum version, so the default `replace`
+          // strategy would never move it
+          description: "Bump the go directive",
+          matchManagers: ["gomod"],
+          matchDepTypes: ["golang"],
+          rangeStrategy: "bump",
+        },
+        // Grouping rules
+        {
+          // Builder image and go directive move together
+          description: "Go Group",
+          groupName: "go",
+          matchDatasources: ["docker", "golang-version"],
+          matchPackageNames: ["golang", "go"],
+          group: {
+            commitMessageTopic: "{{{groupName}}} group",
+          },
+        },
+        {
+          description: "Kubernetes Group",
+          groupName: "kubernetes",
+          matchDatasources: ["go"],
+          matchPackageNames: [
+            "k8s.io/api",
+            "k8s.io/apimachinery",
+            "k8s.io/client-go",
+            "sigs.k8s.io/controller-runtime",
+          ],
+          group: {
+            commitMessageTopic: "{{{groupName}}} group",
+          },
+        },
+        // Labeling rules
+        {
+          matchUpdateTypes: ["major"],
+          addLabels: ["type/major"],
+        },
+        {
+          matchUpdateTypes: ["minor"],
+          addLabels: ["type/minor"],
+        },
+        {
+          matchUpdateTypes: ["patch"],
+          addLabels: ["type/patch"],
+        },
+        {
+          matchUpdateTypes: ["digest"],
+          addLabels: ["type/digest"],
+        },
+      ],
     }
