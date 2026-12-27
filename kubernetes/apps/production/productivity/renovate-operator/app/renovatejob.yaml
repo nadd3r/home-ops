@@ -76,7 +76,7 @@ spec:
 apiVersion: renovate-operator.mogenius.com/v1alpha1
 kind: RenovateJob
 metadata:
-  name: helm-charts
+  name: external-services-operator
 spec:
   extraEnv:
     - name: RENOVATE_DEPENDENCY_DASHBOARD
