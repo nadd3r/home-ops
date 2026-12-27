@@ -10,7 +10,7 @@ spec:
   schedule: "0 20 * * 6"
   discoveryFilters:
     - "nadd3r/home-ops"
-  image: renovate/renovate:45.44.0
+  image: renovate/renovate:45.54.6
   secretRef: "renovate-secrets"
   provider:
     name: github
@@ -44,7 +44,7 @@ spec:
   schedule: "0 20 * * 6"
   discoveryFilters:
     - "nadd3r/helm-charts"
-  image: renovate/renovate:45.44.0
+  image: renovate/renovate:45.54.6
   secretRef: "renovate-secrets"
   provider:
     name: github

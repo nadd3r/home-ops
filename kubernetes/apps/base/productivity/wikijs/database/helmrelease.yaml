@@ -17,11 +17,17 @@ spec:
     cluster:
       affinity:
         podAntiAffinityType: required
-        topologyKey: kubernetes.io/hostname
       instances: 3
       storage:
         size: 30Gi
         storageClass: local-path
+      plugins:
+        - name: barman-cloud.cloudnative-pg.io
+          enabled: true
+          isWALArchiver: true
+          parameters:
+            barmanObjectName: wikijs-cnpg
+            serverName: pg18
       resources:
         requests:
           cpu: 200m
@@ -37,6 +43,42 @@ spec:
       initdb:
         database: wikijs-db
         owner: wikijs
+    backups:
+      enabled: true
+      method: plugin
+      pluginConfiguration:
+        name: barman-cloud.cloudnative-pg.io
+      objectStore:
+        helmHook: false
+      endpointURL: https://s3.sud0.net
+      destinationPath: s3://cnpg-backups/production/wikijs/
+      s3:
+        region: us-east-1
+        bucket: cnpg-backups
+        path: /production/wikijs/
+      secret:
+        create: false
+        name: wikijs-cnpg-s3
+      wal:
+        compression: zstd
+        encryption: ""
+      data:
+        compression: zstd
+        encryption: ""
+      scheduledBackups:
+        - name: wikijs-cnpg-backup
+          schedule: "0 0 4 * * *"
+          backupOwnerReference: self
+          method: plugin
+          pluginConfiguration:
+            name: barman-cloud.cloudnative-pg.io
+      retendionPolicy: "30d"
+      instanceSidecarConfiguration:
+        resources:
+          requests:
+            cpu: 10m
+          limits:
+            memory: 256Mi
     poolers:
       - name: rw
         type: rw

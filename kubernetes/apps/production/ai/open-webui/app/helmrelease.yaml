@@ -17,6 +17,31 @@ spec:
       retries: 3
   values:
     route:
-      main:
-        hostnames:
-          - "open-webui.sud0.net"
+      hostnames:
+        - open-webui.sud0.net
+    extraEnvVars:
+      - name: DEFAULT_MODELS
+        value: gpt-oss-20b-UD-Q8_K_XL
+      - name: DEFAULT_USER_ROLE
+        value: user
+      - name: WEBUI_NAME
+        value: AID0
+    openaiBaseApiUrl: http://192.168.20.10:8080/v1
+    openaiApiKeyExistingSecret: open-webui-secrets
+    openaiApiKeyExistingSecretKey: API_KEY
+    sso:
+      enabled: true
+      enableSignup: true
+      enableRoleManagement: true
+      enableGroupManagement: false
+      oidc:
+        enabled: true
+        clientExistingSecret: open-webui-secrets
+        clientIdExistingSecretKey: OAUTH_CLIENT_ID
+        clientExistingSecretKey: OAUTH_CLIENT_SECRET
+        providerUrl: https://authentik.sud0.net/application/o/open-webui/.well-known/openid-configuration
+        providerName: Authentik
+        scopes: "openid email profile roles"
+      roleManagement:
+        allowedRoles: "open-webui-users"
+        adminRoles: "open-webui-admins"

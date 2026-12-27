@@ -16,44 +16,46 @@ spec:
     remediation:
       retries: 3
   values:
-    controllers:
-      open-webui:
-        type: deployment
-        replicas: 1
-        serviceAccount:
-          identifier: *app
-        strategy: Recreate
-        annotations:
-          secret.reloader.stakater.com/reload: tls-open-webui
-        containers:
-          app:
-            image:
-              repository: ghcr.io/open-webui/open-webui
-              tag: latest
-            envFrom:
-              - configMapRef:
-                  name: open-webui-env
-              - secretRef:
-                  name: open-webui-secrets
-    service:
-      open-webui:
-        forceRename: *app
-        controller: open-webui
-        ports:
-          http:
-            port: 8080
+    ollama:
+      enabled: false
+    tika:
+      enabled: true
+    terminals:
+      enabled: true
+      crd:
+        install: false
+    pipelines:
+      enabled: false
+    websocket:
+      enabled: true
+      manager: ""
+      redis:
+        enabled: false
+    workload:
+      kind: Deployment
     route:
-      main:
-        hostnames:
-          - "open-webui.example.com"
-        parentRefs:
-          - name: envoy-internal
-            namespace: network
-    persistence:
-      main:
-        enabled: true
-        size: 32Gi
-        type: persistentVolumeClaim
-        accessMode: ReadWriteOnce
-        globalMounts:
-          - path: /app/backend/data
+      enabled: true
+      hostnames:
+        - open-webui.example.net
+      parentRefs:
+        - name: envoy-internal
+          namespace: network
+    livenessProbe:
+      httpGet:
+        path: /health
+        port: http
+      failureThreshold: 1
+      periodSeconds: 10
+    readinessProbe:
+      httpGet:
+        path: /health/db
+        port: http
+      failureThreshold: 1
+      periodSeconds: 10
+    startupProbe:
+      httpGet:
+        path: /health
+        port: http
+      initialDelaySeconds: 30
+      periodSeconds: 5
+      failureThreshold: 20
