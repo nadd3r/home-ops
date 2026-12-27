@@ -72,3 +72,43 @@ spec:
     configMapRef:
       name: renovate-config
       key: helm-charts.json5
+---
+apiVersion: renovate-operator.mogenius.com/v1alpha1
+kind: RenovateJob
+metadata:
+  name: helm-charts
+spec:
+  extraEnv:
+    - name: RENOVATE_DEPENDENCY_DASHBOARD
+      value: '{"footer": "- [ ] <!-- manual job -->Check this box to trigger a request for Renovate to run again on this repository"}'
+  schedule: "0 20 * * 6"
+  discoveryFilters:
+    - "nadd3r/external-services-operator"
+  image: renovate/renovate:45.54.6
+  secretRef: "renovate-secrets"
+  provider:
+    name: github
+  parallelism: 5
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "500m"
+      memory: "1Gi"
+  webhook:
+    enabled: true
+    authentication:
+      enabled: true
+      secretRef:
+        name: renovate-webhook-token
+        key: webhook_token
+    sync:
+      enabled: true
+      secretRef:
+        name: renovate-webhook-token
+        key: webhook_token
+  renovateConfig:
+    configMapRef:
+      name: renovate-config
+      key: external-services-operator.json5
