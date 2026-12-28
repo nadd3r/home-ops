@@ -26,8 +26,8 @@ spec:
       token_url: "https://authentik.sud0.net/application/o/token/"
       api_url: "https://authentik.sud0.net/application/o/userinfo/"
       role_attribute_path: "contains(groups[*], 'Grafana Admins') && 'Admin' || contains(groups[*], 'Grafana Editors') && 'Editor' || 'Viewer'"
-  server:
-    root_url: https://grafana.sud0.net
+    server:
+      root_url: https://grafana.sud0.net
   deployment:
     spec:
       template:
@@ -48,5 +48,5 @@ spec:
                 - name: GF_SECURITY_ADMIN_PASSWORD
                   valueFrom:
                     secretKeyRef:
-                      name: grafana-admin-password
-                      key: GF_SECURITY_ADMIN_PASSWORD
+                      name: grafana-secrets
+                      key: admin-password
