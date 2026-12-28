@@ -15,11 +15,10 @@ spec:
       serviceMonitor:
         enabled: true
       prometheusRule:
+        enabled: true
         alerts:
           healthChecksStale:
-            staleAfterSeconds: 3600
-    prometheusRule:
-      enabled: true
+            staleAfterSeconds: 4500
     operator:
       watchNamespaces:
         - external-services
