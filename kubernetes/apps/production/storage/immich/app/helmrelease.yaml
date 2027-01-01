@@ -2,11 +2,11 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: &app opencloud
+  name: &app immich
 spec:
   chartRef:
     kind: OCIRepository
-    name: opencloud
+    name: immich
   install:
     remediation:
       retries: -1
