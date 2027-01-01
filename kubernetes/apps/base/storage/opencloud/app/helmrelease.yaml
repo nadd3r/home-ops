@@ -124,7 +124,7 @@ spec:
       smtp:
         host: mail.example.net
         port: 465
-        sender: "OpenCloud <opencloud@example.net"
+        sender: noreply@example.net
         encryption: ssltls
         existingSecret:
           name: opencloud-secrets
