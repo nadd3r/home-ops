@@ -121,3 +121,12 @@ spec:
           bucket: opencloud-data
           existingSecret:
             name: opencloud-secrets
+      smtp:
+        host: mail.example.net
+        port: 465
+        sender: "OpenCloud <opencloud@example.net"
+        encryption: ssltls
+        existingSecret:
+          name: opencloud-secrets
+          usernameKey: smtp-username
+          passwordKey: smtp-password
