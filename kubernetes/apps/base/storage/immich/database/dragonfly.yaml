@@ -1,0 +1,17 @@
+---
+apiVersion: dragonflydb.io/v1alpha1
+kind: Dragonfly
+metadata:
+  name: immich-redis
+spec:
+  args:
+    # Immich's job queue (BullMQ) runs Lua scripts that touch keys they don't declare
+    - --default_lua_flags=allow-undeclared-keys
+  replicas: 2
+  resources:
+    requests:
+      cpu: 500m
+      memory: 500Mi
+    limits:
+      cpu: 600m
+      memory: 750Mi
