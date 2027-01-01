@@ -1,0 +1,123 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app opencloud
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: opencloud
+  install:
+    remediation:
+      retries: -1
+  interval: 1h
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  values:
+    httpRoute:
+      enabled: true
+      parentRefs:
+        - name: envoy-internal
+          namespace: network
+          sectionName: https
+      hostnames:
+        - opencloud.example.net
+    persistence:
+      size: 50Gi
+    metrics:
+      service:
+        enabled: true
+      serviceMonitor:
+        enabled: true
+    imagor:
+      enabled: true
+      image:
+        repository: shumc/imagorvideo
+        tag: "1.3.9"
+      additionalSourceTypes:
+        - image/heic
+        - image/heif
+        - image/avif
+        - image/heic-sequence
+        - image/heif-sequence
+        - video/mp4
+        - video/webm
+        - video/quicktime
+        - video/x-matroska
+      extraEnv:
+        # imagor's upload loader only accepts image/* by default and answers 406 for videos
+        - name: UPLOAD_LOADER_ACCEPT
+          value: "image/*,video/*"
+        - name: VIPS_MAX_WIDTH
+          value: "8192"
+        - name: VIPS_MAX_HEIGHT
+          value: "8192"
+        - name: VIPS_MAX_RESOLUTION
+          value: "100000000"
+    tika:
+      enabled: true
+    clamav:
+      enabled: true
+      infectedFileHandling: delete
+      persistence:
+        enabled: true
+    collabora:
+      enabled: true
+      url: https://collabora2.example.net
+      fonts:
+        msCoreFonts:
+          enabled: true
+      admin:
+        existingSecret:
+          name: opencloud-secrets
+          usernameKey: collabora-admin-username
+          passwordKey: collabora-admin-password
+      proofKey:
+        existingSecret:
+          name: opencloud-secrets
+      httpRoute:
+        enabled: true
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+            sectionName: https
+        hostnames:
+          - collabora2.example.net
+    radicale:
+      enabled: true
+      persistence:
+        size: 10Gi
+    yjs:
+      enabled: true
+    opencloud:
+      url: https://opencloud.example.net
+      trustedProxies:
+        - 10.42.0.0/16
+        - 10.43.0.0/16
+      secrets:
+        existingSecret:
+          name: opencloud-secrets
+      idm:
+        existingSecret:
+          name: opencloud-secrets
+      oidc:
+        enabled: true
+        issuer: https://authentik.example.net/application/o/opencloud/
+        roleAssignment:
+          driver: oidc
+          claim: groups
+          mapping:
+            - roleName: admin
+              claimValue: "OpenCloud Admins"
+            - roleName: user
+              claimValue: "OpenCloud Users"
+      storage:
+        s3:
+          enabled: true
+          endpoint: https://s3.example.net
+          region: us-east-1
+          bucket: opencloud-data
+          existingSecret:
+            name: opencloud-secrets

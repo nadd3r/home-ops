@@ -1,0 +1,42 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app opencloud
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: opencloud
+  install:
+    remediation:
+      retries: -1
+  interval: 1h
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  values:
+    httpRoute:
+      hostnames:
+        - opencloud.sud0.net
+    collabora:
+      url: https://collabora2.sud0.net
+      httpRoute:
+        hostnames:
+          - collabora2.sud0.net
+    opencloud:
+      url: https://opencloud.sud0.net
+      ids:
+        systemUser: 3962d724-52ad-40fc-8412-16d8e0cfba45
+        serviceAccount: 46cb7ed2-ecbe-43a0-860d-ff24d7597a4f
+        storageUsersMount: ef08eab1-1ba3-40d8-b743-07d0389942f7
+        graphApplication: 00f2cf72-c6fb-4808-a0c6-ed60e7326455
+        adminUser: e4ffe339-9588-462c-808e-836b3d488d69
+      secrets:
+        existingSecret:
+          name: opencloud-secrets
+      oidc:
+        issuer: https://authentik.sud0.net/application/o/opencloud/
+      storage:
+        s3:
+          endpoint: https://s3.sud0.net
