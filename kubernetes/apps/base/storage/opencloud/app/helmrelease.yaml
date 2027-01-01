@@ -113,6 +113,13 @@ spec:
               claimValue: "OpenCloud Admins"
             - roleName: user
               claimValue: "OpenCloud Users"
+          clients:
+            desktop:
+              id: web
+            android:
+              id: web
+            ios:
+              id: web
       storage:
         s3:
           enabled: true
