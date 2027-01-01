@@ -6,3 +6,4 @@ namespace: storage
 resources:
   - ./namespace.yaml
   - ./garage-ui/
+  - ./opencloud/
