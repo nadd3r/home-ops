@@ -33,6 +33,8 @@ spec:
         enabled: false
     workload:
       kind: Deployment
+    strategy:
+      type: Recreate
     route:
       enabled: true
       hostnames:

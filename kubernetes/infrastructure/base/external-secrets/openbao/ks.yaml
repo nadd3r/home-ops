@@ -6,15 +6,21 @@ metadata:
 spec:
   dependsOn:
     - name: openbao-database
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: openbao
+      namespace: external-secrets
   interval: 1h
   path: ./kubernetes/infrastructure/<cluster>/external-secrets/openbao/app
   prune: true
+  retryInterval: 2m
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   targetNamespace: external-secrets
-  wait: false
+  timeout: 10m
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -23,12 +29,30 @@ metadata:
 spec:
   dependsOn:
     - name: external-secrets-configs
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: openbao-db
+      namespace: external-secrets
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      name: openbao-db-cluster
+      namespace: external-secrets
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: openbao-db-cluster-pooler-rw
+      namespace: external-secrets
+  healthCheckExprs:
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      current: status.conditions.exists(e, e.type == 'Ready' && e.status == 'True')
   interval: 1h
   path: ./kubernetes/infrastructure/<cluster>/external-secrets/openbao/database
   prune: true
+  retryInterval: 2m
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   targetNamespace: external-secrets
-  wait: false
+  timeout: 10m

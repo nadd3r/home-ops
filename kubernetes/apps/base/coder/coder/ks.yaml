@@ -4,15 +4,33 @@ kind: Kustomization
 metadata:
   name: coder-database
 spec:
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: coder-db
+      namespace: coder
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      name: coder-db-cluster
+      namespace: coder
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: coder-db-cluster-pooler-rw
+      namespace: coder
+  healthCheckExprs:
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      current: status.conditions.exists(e, e.type == 'Ready' && e.status == 'True')
   interval: 1h
   path: ./kubernetes/apps/<cluster>/coder/coder/database
   prune: true
+  retryInterval: 2m
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   targetNamespace: coder
-  wait: false
+  timeout: 10m
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -21,12 +39,18 @@ metadata:
 spec:
   dependsOn:
     - name: coder-database
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: coder
+      namespace: coder
   interval: 1h
   path: ./kubernetes/apps/<cluster>/coder/coder/app
   prune: true
+  retryInterval: 1m
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   targetNamespace: coder
-  wait: false
+  timeout: 5m

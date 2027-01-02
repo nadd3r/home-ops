@@ -4,12 +4,34 @@ kind: Kustomization
 metadata:
   name: renovate-operator
 spec:
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: renovate-operator
+      namespace: productivity
+    - apiVersion: renovate-operator.mogenius.com/v1alpha1
+      kind: RenovateJob
+      name: home-ops
+      namespace: productivity
+    - apiVersion: renovate-operator.mogenius.com/v1alpha1
+      kind: RenovateJob
+      name: helm-charts
+      namespace: productivity
+    - apiVersion: renovate-operator.mogenius.com/v1alpha1
+      kind: RenovateJob
+      name: external-services-operator
+      namespace: productivity
+  healthCheckExprs:
+    - apiVersion: renovate-operator.mogenius.com/v1alpha1
+      kind: RenovateJob
+      current: status.conditions.exists(e, e.type == 'Accepted' && e.status == 'True')
   interval: 1h
   path: ./kubernetes/apps/<cluster>/productivity/renovate-operator/app
   prune: true
+  retryInterval: 1m
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   targetNamespace: productivity
-  wait: false
+  timeout: 5m

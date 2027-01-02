@@ -4,15 +4,33 @@ kind: Kustomization
 metadata:
   name: wikijs-database
 spec:
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: wikijs-db
+      namespace: productivity
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      name: wikijs-db-cluster
+      namespace: productivity
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: wikijs-db-cluster-pooler-rw
+      namespace: productivity
+  healthCheckExprs:
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      current: status.conditions.exists(e, e.type == 'Ready' && e.status == 'True')
   interval: 1h
   path: ./kubernetes/apps/<cluster>/productivity/wikijs/database
   prune: true
+  retryInterval: 2m
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   targetNamespace: productivity
-  wait: false
+  timeout: 10m
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -21,12 +39,18 @@ metadata:
 spec:
   dependsOn:
     - name: wikijs-database
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: wikijs
+      namespace: productivity
   interval: 1h
   path: ./kubernetes/apps/<cluster>/productivity/wikijs/app
   prune: true
+  retryInterval: 1m
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   targetNamespace: productivity
-  wait: true
+  timeout: 5m

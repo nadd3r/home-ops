@@ -4,12 +4,18 @@ kind: Kustomization
 metadata:
   name: local-path-provisioner
 spec:
+  healthChecks:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: local-path-provisioner
+      namespace: rancher
   interval: 1h
   path: ./kubernetes/infrastructure/<cluster>/rancher/local-path-provisioner/app
   prune: true
+  retryInterval: 1m
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   targetNamespace: rancher
-  wait: false
+  timeout: 5m

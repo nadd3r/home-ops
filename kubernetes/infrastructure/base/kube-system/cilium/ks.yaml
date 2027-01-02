@@ -4,12 +4,25 @@ kind: Kustomization
 metadata:
   name: cilium
 spec:
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: cilium
+      namespace: kube-system
+    - apiVersion: cilium.io/v2
+      kind: CiliumBGPClusterConfig
+      name: bgp-cluster-config
+  healthCheckExprs:
+    - apiVersion: cilium.io/v2
+      kind: CiliumBGPClusterConfig
+      current: status.conditions.all(e, e.status == 'False')
   interval: 1h
   path: ./kubernetes/infrastructure/<cluster>/kube-system/cilium/app
   prune: true
+  retryInterval: 2m
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   targetNamespace: kube-system
-  wait: false
+  timeout: 10m

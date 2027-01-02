@@ -4,27 +4,48 @@ kind: Kustomization
 metadata:
   name: external-services-operator
 spec:
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: external-services-operator
+      namespace: external-services
   interval: 1h
   path: ./kubernetes/apps/<cluster>/external-services/external-services/app
   prune: true
+  retryInterval: 1m
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   targetNamespace: external-services
-  wait: true
+  timeout: 5m
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: external-services
 spec:
+  healthChecks:
+    - apiVersion: externalservices.io/v1alpha1
+      kind: ExternalService
+      name: dockhand-external
+      namespace: external-services
+    - apiVersion: externalservices.io/v1alpha1
+      kind: ExternalService
+      name: s3-external
+      namespace: external-services
+  healthCheckExprs:
+    - apiVersion: externalservices.io/v1alpha1
+      kind: ExternalService
+      failed: status.state in ['Unavailable', 'Error']
+      current: status.state == 'Healthy'
   interval: 1h
   path: ./kubernetes/apps/<cluster>/external-services/external-services/services
   prune: true
+  retryInterval: 1m
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   targetNamespace: external-services
-  wait: true
+  timeout: 5m

@@ -4,15 +4,21 @@ kind: Kustomization
 metadata:
   name: grafana-operator
 spec:
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: grafana-operator
+      namespace: observability
   interval: 1h
   path: ./kubernetes/infrastructure/<cluster>/observability/grafana-operator/app
   prune: true
+  retryInterval: 1m
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   targetNamespace: observability
-  wait: false
+  timeout: 5m
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -21,12 +27,22 @@ metadata:
 spec:
   dependsOn:
     - name: grafana-operator
+  healthChecks:
+    - apiVersion: grafana.integreatly.org/v1beta1
+      kind: Grafana
+      name: grafana
+      namespace: observability
+  healthCheckExprs:
+    - apiVersion: grafana.integreatly.org/v1beta1
+      kind: Grafana
+      current: status.stage == 'complete' && status.stageStatus == 'success'
   interval: 1h
   path: ./kubernetes/infrastructure/<cluster>/observability/grafana-operator/instance
   prune: true
+  retryInterval: 1m
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   targetNamespace: observability
-  wait: false
+  timeout: 5m
