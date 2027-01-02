@@ -40,3 +40,6 @@ spec:
       storage:
         s3:
           endpoint: https://s3.sud0.net
+      smtp:
+        host: mail.sud0.net
+        sender: "OpenCloud <noreply@sud0.net>"

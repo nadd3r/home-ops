@@ -113,6 +113,13 @@ spec:
               claimValue: "OpenCloud Admins"
             - roleName: user
               claimValue: "OpenCloud Users"
+        clients:
+          desktop:
+            id: web
+          android:
+            id: web
+          ios:
+            id: web
       storage:
         s3:
           enabled: true
@@ -121,3 +128,12 @@ spec:
           bucket: opencloud-data
           existingSecret:
             name: opencloud-secrets
+      smtp:
+        host: mail.example.net
+        port: 465
+        sender: "OpenCloud <noreply@example.net>"
+        encryption: ssltls
+        existingSecret:
+          name: opencloud-secrets
+          usernameKey: smtp-username
+          passwordKey: smtp-password
