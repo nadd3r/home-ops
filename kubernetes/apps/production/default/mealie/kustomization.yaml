@@ -14,7 +14,7 @@ patches:
         value: ./kubernetes/apps/production/default/mealie/app
   - target:
       kind: Kustomization
-      name: mealie-db
+      name: mealie-database
     patch: |-
       - op: replace
         path: /spec/path
