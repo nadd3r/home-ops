@@ -4,12 +4,18 @@ kind: Kustomization
 metadata:
   name: dragonfly
 spec:
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: dragonfly-operator
+      namespace: database
   interval: 1h
   path: ./kubernetes/infrastructure/<cluster>/database/dragonfly/app
   prune: true
+  retryInterval: 1m
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   targetNamespace: database
-  wait: false
+  timeout: 5m

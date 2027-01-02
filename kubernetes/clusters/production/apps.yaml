@@ -14,5 +14,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: apps
-  timeout: 5m
+  timeout: 20m
   wait: true

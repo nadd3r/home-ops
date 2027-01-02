@@ -17,10 +17,12 @@ spec:
       kind: ClusterIssuer
       current: status.conditions.exists(e, e.type == 'Ready' && e.status == 'True')
   interval: 1h
-  path: ./kubernetes/infrastructure/<cluster>/network/envoy-gateway/app
+  path: ./kubernetes/infrastructure/<cluster>/cert-manager/cert-manager/app
   prune: true
+  retryInterval: 1m
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   targetNamespace: cert-manager
+  timeout: 5m

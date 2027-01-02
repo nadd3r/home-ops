@@ -4,12 +4,18 @@ kind: Kustomization
 metadata:
   name: garage-ui
 spec:
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: garage-ui
+      namespace: storage
   interval: 1h
   path: ./kubernetes/apps/<cluster>/storage/garage-ui/app
   prune: true
+  retryInterval: 1m
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   targetNamespace: storage
-  wait: false
+  timeout: 5m

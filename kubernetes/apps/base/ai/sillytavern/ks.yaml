@@ -4,12 +4,18 @@ kind: Kustomization
 metadata:
   name: sillytavern
 spec:
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: sillytavern
+      namespace: ai
   interval: 1h
   path: ./kubernetes/apps/<cluster>/ai/sillytavern/app
   prune: true
+  retryInterval: 1m
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   targetNamespace: ai
-  wait: false
+  timeout: 5m

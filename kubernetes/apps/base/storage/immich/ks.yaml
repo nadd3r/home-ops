@@ -6,27 +6,58 @@ metadata:
 spec:
   dependsOn:
     - name: immich-db
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: immich
+      namespace: storage
   interval: 1h
   path: ./kubernetes/apps/<cluster>/storage/immich/app
   prune: true
+  retryInterval: 2m
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   targetNamespace: storage
-  wait: false
+  timeout: 10m
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
   name: immich-db
 spec:
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: immich-db
+      namespace: storage
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      name: immich-db-cluster
+      namespace: storage
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: immich-db-cluster-pooler-rw
+      namespace: storage
+    - apiVersion: dragonflydb.io/v1alpha1
+      kind: Dragonfly
+      name: immich-redis
+      namespace: storage
+  healthCheckExprs:
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      current: status.conditions.exists(e, e.type == 'Ready' && e.status == 'True')
+    - apiVersion: dragonflydb.io/v1alpha1
+      kind: Dragonfly
+      current: status.phase == 'Ready'
   interval: 1h
   path: ./kubernetes/apps/<cluster>/storage/immich/database
   prune: true
+  retryInterval: 2m
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   targetNamespace: storage
-  wait: true
+  timeout: 10m

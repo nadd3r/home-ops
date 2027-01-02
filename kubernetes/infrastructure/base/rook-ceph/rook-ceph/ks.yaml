@@ -4,15 +4,21 @@ kind: Kustomization
 metadata:
   name: rook-ceph
 spec:
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: rook-ceph
+      namespace: rook-ceph
   interval: 1h
   path: ./kubernetes/infrastructure/<cluster>/rook-ceph/rook-ceph/app
   prune: true
+  retryInterval: 2m
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   targetNamespace: rook-ceph
-  wait: true
+  timeout: 10m
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -29,18 +35,36 @@ spec:
       namespace: rook-ceph
     - apiVersion: ceph.rook.io/v1
       kind: CephCluster
-      namespace: rook-ceph
       name: rook-ceph
+      namespace: rook-ceph
+    - apiVersion: ceph.rook.io/v1
+      kind: CephBlockPool
+      name: ceph-blockpool
+      namespace: rook-ceph
+    - apiVersion: ceph.rook.io/v1
+      kind: CephFilesystem
+      name: ceph-filesystem
+      namespace: rook-ceph
   healthCheckExprs:
     - apiVersion: ceph.rook.io/v1
       kind: CephCluster
       failed: status.ceph.health == 'HEALTH_ERR'
       current: status.ceph.health in ['HEALTH_OK', 'HEALTH_WARN']
+    - apiVersion: ceph.rook.io/v1
+      kind: CephBlockPool
+      failed: status.phase == 'Failure'
+      current: status.phase == 'Ready'
+    - apiVersion: ceph.rook.io/v1
+      kind: CephFilesystem
+      failed: status.phase == 'Failure'
+      current: status.phase == 'Ready'
   interval: 1h
   path: ./kubernetes/infrastructure/<cluster>/rook-ceph/rook-ceph/cluster
   prune: true
+  retryInterval: 5m
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   targetNamespace: rook-ceph
+  timeout: 15m

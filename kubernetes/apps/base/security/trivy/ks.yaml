@@ -4,12 +4,18 @@ kind: Kustomization
 metadata:
   name: trivy
 spec:
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: trivy-operator
+      namespace: security
   interval: 1h
   path: ./kubernetes/apps/<cluster>/security/trivy/app
   prune: true
+  retryInterval: 1m
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   targetNamespace: security
-  wait: false
+  timeout: 5m

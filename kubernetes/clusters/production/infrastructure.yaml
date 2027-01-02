@@ -12,5 +12,5 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: infrastructure
-  timeout: 5m
+  timeout: 30m
   wait: true

@@ -4,12 +4,22 @@ kind: Kustomization
 metadata:
   name: cloudflare-tunnel
 spec:
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: cloudflare-tunnel
+      namespace: network
+    - apiVersion: externaldns.k8s.io/v1alpha1
+      kind: DNSEndpoint
+      name: cloudflare-tunnel
+      namespace: network
   interval: 1h
   path: ./kubernetes/infrastructure/<cluster>/network/cloudflare-tunnel/app
   prune: true
+  retryInterval: 1m
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   targetNamespace: network
-  wait: false
+  timeout: 5m

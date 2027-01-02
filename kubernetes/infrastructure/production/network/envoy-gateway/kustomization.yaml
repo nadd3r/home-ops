@@ -12,3 +12,16 @@ patches:
       - op: replace
         path: /spec/path
         value: ./kubernetes/infrastructure/production/network/envoy-gateway/app
+      - op: add
+        path: /spec/healthChecks/-
+        value:
+          apiVersion: cert-manager.io/v1
+          kind: Certificate
+          name: sud0-production
+          namespace: network
+      - op: add
+        path: /spec/healthCheckExprs/-
+        value:
+          apiVersion: cert-manager.io/v1
+          kind: Certificate
+          current: status.conditions.exists(e, e.type == 'Ready' && e.status == 'True')

@@ -4,12 +4,18 @@ kind: Kustomization
 metadata:
   name: gatus-sidecar
 spec:
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: gatus-sidecar
+      namespace: observability
   interval: 1h
   path: ./kubernetes/infrastructure/<cluster>/observability/gatus-sidecar/app
   prune: true
+  retryInterval: 1m
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   targetNamespace: observability
-  wait: true
+  timeout: 5m

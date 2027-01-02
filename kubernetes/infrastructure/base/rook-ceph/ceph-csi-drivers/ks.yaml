@@ -12,10 +12,12 @@ spec:
       name: ceph-csi-drivers
       namespace: rook-ceph
   interval: 1h
-  path: ./kubernetes/apps/rook-ceph/ceph-csi-drivers/app
+  path: ./kubernetes/infrastructure/<cluster>/rook-ceph/ceph-csi-drivers/app
   prune: true
+  retryInterval: 2m
   sourceRef:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
   targetNamespace: rook-ceph
+  timeout: 10m
