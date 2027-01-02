@@ -1,0 +1,26 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: mealie
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: mealie
+  interval: 1h
+  values:
+    httpRoute:
+      hostnames:
+        - "{{ .Release.Name }}.sud0.net"
+    mealie:
+      baseUrl: https://mealie.sud0.net
+      oidc:
+        enabled: true
+        configurationUrl: https://authentik.sud0.net/application/o/mealie/.well-known/openid-configuration
+        providerName: Authentik
+        userGroup: "Mealie Users"
+        adminGroup: "Mealie Admins"
+        existingSecret:
+          name: mealie-secrets
+          clientIdKey: "client-id"
+          clientSecretKey: "client-secret"
