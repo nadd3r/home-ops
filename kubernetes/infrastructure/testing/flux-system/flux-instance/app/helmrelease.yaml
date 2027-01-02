@@ -8,5 +8,5 @@ spec:
     instance:
       sync:
         url: ssh://git@github.com/nadd3r/home-ops.git
-        ref: "refs/heads/testing"
-        path: kubernetes/clusters/main
+        ref: "refs/heads/main"
+        path: kubernetes/clusters/testing
